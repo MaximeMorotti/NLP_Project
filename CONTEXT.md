@@ -42,3 +42,13 @@ A Prediction that always ranks Event types by their frequency in the training Ch
 
 **Persistence baseline**:
 A Prediction that repeats the True events of Chapter t for Chapter t+1.
+
+**Walk-forward evaluation**:
+For each test Chapter t, update the model with the Chapters ≤ t, then produce the Prediction for t+1 and score it against the True events of t+1.
+_Avoid_: online evaluation, rolling split
+
+**Update strategy**:
+How the model is updated between two Predictions: static (no update), periodic retraining (from scratch every K Chapters), or incremental fine-tuning (a few gradient steps on the newest windows plus a replay sample of older ones).
+
+**Update step**:
+One application of an Update strategy after Chapter t is published, before the Prediction for t+1.
